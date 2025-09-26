@@ -21,7 +21,7 @@ function addBook(&$author, &$books) {
     $books[] = ['title' => $title, 'author' => $author];
 }
 
-function deleteBook($books) {
+function deleteBook(&$books) {
     $id = readline("Enter book ID you want to delete: ");
     unset($books[$id]);
 }
