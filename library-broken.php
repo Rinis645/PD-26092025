@@ -3,15 +3,18 @@
 $books = [
     1 => [
         'title' => 'The Great Gatsby',
-        'author' => 'F. Scott Fitzgerald'
+        'author' => 'F. Scott Fitzgerald',
+        'status' => 'avaible'
     ],
     2 => [
         'title' => '1984',
-        'author' => 'George Orwell'
+        'author' => 'George Orwell',
+        'status' => 'avaible'
     ],
     3 => [
         'title' => 'Pride and Prejudice',
-        'author' => 'Jane Austen'
+        'author' => 'Jane Austen',
+        'status' => 'avaible'
     ]
 ];
 
@@ -28,12 +31,22 @@ function deleteBook(&$books) {
 
 function displayAllBooks($id,$books) {
 foreach ($books as $id => $book) {
-    echo "ID: {$id} // Title: ". $book['title'] . " // Author: " . $book['author']. "\n\n";
+    echo "ID: {$id} // Title: ". $book['title'] . " // Author: " . $book['author']. " // Status: ". $books['status']. "\n\n";
     }
 }
 function displayBook($id,&$books) {
-    echo "ID: {$id} // Title: ". $books['title'] . " // Author: " . $books['author']. "\n\n";
+    echo "ID: {$id} // Title: ". $books['title'] . " // Author: " . $books['author']. " // Status: ". $books['status']. "\n\n";
 }    
+function setStatus() {
+    $status = readline("Select Status: ");
+    if ($status == "not avaible") {
+        echo "ID: {$id} // Title: ". $books['title'] . " // Author: " . $books['author']. "Status: ". $books['status']. "\n\n";
+    }
+    else {
+        $status = 'avaible';    
+    
+    }
+}
 
 
 echo "\n\nWelcome to the Library\n";
@@ -45,7 +58,8 @@ do {
     echo "2 - show a book\n";
     echo "3 - add a book\n";
     echo "4 - delete a book\n";
-    echo "5 - quit\n\n";
+    echo "5 - set status\n\n";
+    echo "6 - quit\n\n";
     $choice = readline();
 
     switch ($choice) {
@@ -63,10 +77,13 @@ do {
         case 4:
             deleteBook($books);
             break;
-        case 5:
+        case 6:
             echo "Goodbye!\n";
             $continue = false;
             break;
+        case 5:
+            $id = readline("Enter book id: ");
+            setStatus();    
         case 13:
             print_r($books); // hidden option to see full $books content
             break;
