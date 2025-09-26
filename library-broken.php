@@ -15,13 +15,13 @@ $books = [
     ]
 ];
 
-function addBook($author, &$books) {
+function addBook(&$author, &$books) {
     $title = readline("Enter title: ");
     $author = readline("Enter author: ");
     $books[] = ['title' => $title, 'author' => $author];
 }
 
-function deleteBook() {
+function deleteBook($books) {
     $id = readline("Enter book ID you want to delete: ");
     unset($books[$id]);
 }
