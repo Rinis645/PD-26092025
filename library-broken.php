@@ -31,16 +31,16 @@ function deleteBook(&$books) {
 
 function displayAllBooks($id,$books) {
 foreach ($books as $id => $book) {
-    echo "ID: {$id} // Title: ". $book['title'] . " // Author: " . $book['author']. " // Status: ". $books['status']. "\n\n";
+    echo "ID: {$id} // Title: ". $book['title'] . " // Author: " . $book['author']. " // Status: ". $book['status']. "\n\n";
     }
 }
 function displayBook($id,&$books) {
     echo "ID: {$id} // Title: ". $books['title'] . " // Author: " . $books['author']. " // Status: ". $books['status']. "\n\n";
 }    
 function setStatus() {
-    $status = readline("Select Status: ");
-    if ($status == "not avaible") {
-        echo "ID: {$id} // Title: ". $books['title'] . " // Author: " . $books['author']. "Status: ". $books['status']. "\n\n";
+    $set = readline("Select Status: ");
+    if ($set == "not avaible") {
+        echo "ID: {$id} // Title: ". $books['title'] . " // Author: " . $books['author']. "Status: ". $books[$status = 'not avaible' ]. "\n\n";
     }
     else {
         $status = 'avaible';    
