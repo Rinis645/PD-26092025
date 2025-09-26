@@ -15,14 +15,15 @@ $books = [
     ]
 ];
 
-function addBook(&$books) {
+function addBook($author, &$books) {
     $title = readline("Enter title: ");
+    $author = readline("Enter author: ");
     $books[] = ['title' => $title, 'author' => $author];
 }
 
 function deleteBook() {
     $id = readline("Enter book ID you want to delete: ");
-    unset($bookList[$id]);
+    unset($books[$id]);
 }
 
 function displayBook($id, $book) {
@@ -33,6 +34,7 @@ function displayBook($id, $book) {
 echo "\n\nWelcome to the Library\n";
 
 do {
+    $continue = true;
     echo "\n\n";
     echo "1 - show all books\n";
     echo "2 - show a book\n";
@@ -54,7 +56,7 @@ do {
 
             break;
         case 3:
-            addBook($books);
+            addBook($author,$books);
             break;
         case 4:
             deleteBook($books);
