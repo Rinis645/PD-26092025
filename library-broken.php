@@ -26,9 +26,12 @@ function deleteBook(&$books) {
     unset($books[$id]);
 }
 
-function displayBook($id, $book) {
+function displayBooks($id,$books) {
+foreach ($books as $id => $book) {
     echo "ID: {$id} // Title: ". $book['title'] . " // Author: " . $book['author']. "\n\n";
+    }
 }
+$id = readline("Enter book id: ");
 
 
 echo "\n\nWelcome to the Library\n";
@@ -45,13 +48,9 @@ do {
 
     switch ($choice) {
         case 1:
-            foreach ($books as $id => $book) {
-                displayBook($id, $book);
-            }
-
+            displayBooks($id, $books);
             break;
         case 2:
-            $id = readline("Enter book id: ");
             displayBook($id, $books[$id]);
 
             break;
